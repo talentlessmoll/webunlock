@@ -1,0 +1,7 @@
+{
+  "name": "Hexaro Reader",
+  "description": "Distraction-free article extractor, ad and paywall stripper, and minimalist web reader that converts cluttered websites into clean typography and Markdown.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

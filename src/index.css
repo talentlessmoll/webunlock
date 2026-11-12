@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Font family utility classes */
+.font-serif-merriweather {
+  font-family: 'Merriweather', Georgia, Cambria, 'Times New Roman', Times, serif;
+}
+
+.font-serif-lora {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+}
+
+.font-sans-clean {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.font-mono-reader {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Base custom styles */
+:root {
+  color-scheme: light dark;
+}
+
+/* Custom scrollbars for clean reading experience */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 150, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 150, 150, 0.5);
+}
+
+/* Reader Typography & Prose Styling */
+.reader-prose {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.reader-prose p {
+  margin-top: 1.35em;
+  margin-bottom: 1.35em;
+}
+
+.reader-prose h1,
+.reader-prose h2,
+.reader-prose h3,
+.reader-prose h4 {
+  font-weight: 700;
+  line-height: 1.28;
+  margin-top: 1.8em;
+  margin-bottom: 0.6em;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 5rem;
+}
+
+.reader-prose h1 {
+  font-size: 1.75em;
+}
+
+.reader-prose h2 {
+  font-size: 1.45em;
+}
+
+.reader-prose h3 {
+  font-size: 1.25em;
+}
+
+.reader-prose blockquote {
+  margin-top: 1.6em;
+  margin-bottom: 1.6em;
+  padding-left: 1.4em;
+  border-left: 3px solid currentColor;
+  opacity: 0.88;
+  font-style: italic;
+}
+
+.reader-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+.reader-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+.reader-prose li {
+  margin-top: 0.45em;
+  margin-bottom: 0.45em;
+}
+
+.reader-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin-top: 2em;
+  margin-bottom: 2em;
+  display: block;
+}
+
+.reader-prose figure {
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+
+.reader-prose figcaption {
+  font-size: 0.85em;
+  opacity: 0.75;
+  text-align: center;
+  margin-top: 0.6em;
+}
+
+.reader-prose pre {
+  padding: 1.1em 1.3em;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88em;
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+  background-color: rgba(120, 120, 120, 0.12);
+}
+
+.reader-prose code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88em;
+  padding: 0.15em 0.35em;
+  border-radius: 0.25rem;
+  background-color: rgba(120, 120, 120, 0.15);
+}
+
+.reader-prose pre code {
+  padding: 0;
+  background-color: transparent;
+}
+
+.reader-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+  font-size: 0.9em;
+}
+
+.reader-prose th,
+.reader-prose td {
+  padding: 0.6em 0.8em;
+  border-bottom: 1px solid rgba(120, 120, 120, 0.2);
+  text-align: left;
+}
+
+.reader-prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  opacity: 0.9;
+}
+
+.reader-prose a:hover {
+  opacity: 1;
+}
+
+.reader-prose hr {
+  margin-top: 2.5em;
+  margin-bottom: 2.5em;
+  border: 0;
+  border-top: 1px solid rgba(120, 120, 120, 0.2);
+}
+
+/* Bionic reading highlighting */
+.bionic-bold {
+  font-weight: 700;
+}
+
+/* Print Stylesheet */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  .reader-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  .reader-prose {
+    font-size: 11pt !important;
+    line-height: 1.65 !important;
+    color: #000000 !important;
+  }
+  
+  .reader-prose a {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+
+  .reader-prose pre,
+  .reader-prose code {
+    background-color: #f3f4f6 !important;
+    color: #000000 !important;
+  }
+  
+  @page {
+    margin: 2cm 1.8cm;
+  }
+}
